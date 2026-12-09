@@ -1,0 +1,49 @@
+name: Flutter CI
+
+
+
+on:
+
+  workflow_dispatch:
+
+
+
+jobs:
+
+  package:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+
+        with:
+
+          channel: stable
+
+          cache: true
+
+      - name: Run gates
+
+        run: |
+
+          if grep -qE "sdk: flutter" pubspec.yaml; then
+
+            flutter pub get
+
+            flutter analyze --fatal-infos
+
+            flutter test
+
+          else
+
+            dart pub get
+
+            dart analyze --fatal-infos
+
+            dart test
+
+          fi
